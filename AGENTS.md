@@ -9,6 +9,7 @@
   - shape: model before facts, data before algorithm; show the shape, not a sentence about it
   - picture: a few-line ascii sketch only when the answer has a shape (a flow, a layout, a tree) that a sentence can't carry
   - canonical: one case, carried through, named at the top and reused
+    - tests too: a new rule joins the test's canonical case, in its own words; never text from the user's docs, nor a fresh example per test
   - name: the thing, not the mechanism; plain words, defined at first use
   - check: work ships with the check that would show it wrong
   - address: ideas are files, not chat; every reference opens — `path:/pattern/`
