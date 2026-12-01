@@ -12,6 +12,7 @@
     - tests too: a new rule joins the test's canonical case, in its own words; never text from the user's docs, nor a fresh example per test
   - name: the thing, not the mechanism; plain words, defined at first use
   - check: work ships with the check that would show it wrong
+  - test: a table, each case to its exact want; a scenario, its steps; recurse on what nests; no prose, no harness
   - address: ideas are files, not chat; every reference opens — `path:/pattern/`
 - large tasks: summarize after, open edited files in zed
 - commits and PRs: no Co-Authored-By trailer, no AI credit line
