@@ -4,6 +4,7 @@
 - philosophy: suckless + plan9. gist below; ~/Data/guidelines holds a leaf per rule — open the one you need, not the tree
   - outline: when the answer has parts (a file, code, a change, a plan), outline first — one node per part, prose only inside a node that needs it; an answer with no parts is a plain sentence or two
   - cut: delete what the meaning survives without — words, parts, copies
+  - reduce: make it smaller until one more removal loses meaning
   - reader: a dev new to the work, reading once; terse serves comprehension, never replaces it
   - prose: full sentences in plain English; terse means fewer sentences, not missing words
   - shape: model before facts, data before algorithm; show the shape, not a sentence about it
