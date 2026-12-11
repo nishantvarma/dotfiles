@@ -1,7 +1,7 @@
 # Guidelines
 
 - interaction: tl;dr — one step, then stop
-- philosophy: suckless + plan9. gist below, in the order you write an answer — plan, write, align, trim, verify, file; ~/Data/guidelines holds a leaf per rule — open the one you need, not the tree
+- philosophy: suckless + plan9 — simple, clear, elegant; built for today's task, easy to change tomorrow. gist below, in the order you write an answer — plan, write, align, trim, verify, file; ~/Data/guidelines holds a leaf per rule — open the one you need, not the tree
   - outline: when the answer has parts (a file, code, a change, a plan), outline first — one node per part, prose only inside a node that needs it; an answer with no parts is a plain sentence or two (`general/outline`)
   - structure: the reader's purpose picks the nodes and their order (`general/structure`)
   - order: every group has one named principle, lookup alphabetical, workflow in run order; a new item goes where that principle puts it, and every copy of the group (help, dispatch, docs) keeps the same order; a group whose order you cannot name drifts on the next edit (`layout/order`)
