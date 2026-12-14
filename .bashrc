@@ -33,6 +33,7 @@ pathadd /usr/bin
 pathadd /sbin
 pathadd /bin
 pathadd $HOME/src/plan9/bin
+pathadd $HOME/go/bin
 
 # Colors
 # ======

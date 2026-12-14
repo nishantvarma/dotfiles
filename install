@@ -28,10 +28,8 @@ pkgs=(
     mpv
     pipx
     pkg-config
-    python3
     ripgrep
     tree
-    wmctrl
     xclip
     xdotool
     xorg-dev
@@ -105,12 +103,8 @@ done
 
 # -- sys --
 
-if [[ ! -d $HOME/src/sys/.git ]]; then
-    git clone "$S" "$HOME/src/sys"
-fi
-if [[ ! -x $HOME/src/sys/bin/fm || ! -x $HOME/src/sys/bin/ed ]]; then
-    cd "$HOME/src/sys" && ./build
-fi
+[[ -d $HOME/src/sys ]] || git clone "$S" "$HOME/src/sys"
+"$HOME/src/sys/build"
 
 # -- dotfiles --
 
