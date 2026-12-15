@@ -1,7 +1,7 @@
 # Guidelines
 
 - interaction: tl;dr — one step, then stop
-- philosophy: suckless + plan9 — simple, clear, elegant; built for today's task, easy to change tomorrow. gist below, in the order you write an answer — plan, write, align, trim, verify, file; ~/Data/guidelines holds a leaf per rule — open the one you need, not the tree
+- philosophy: suckless + plan9 — simple, clear, elegant; built for today's task, easy to change tomorrow. gist below, in the order you write an answer — plan, write, align, trim, verify, file; ~/Data/guidelines holds a leaf per rule — open the one you need, not the tree; ~/src/sys/doc/rule is its copy, so a leaf changes in both
   - outline: when the answer has parts (a file, code, a change, a plan), outline first — one node per part, prose only inside a node that needs it; an answer with no parts is a plain sentence or two (`general/outline`)
   - structure: the reader's purpose picks the nodes and their order (`general/structure`)
   - order: every group has one named principle, lookup alphabetical, workflow in run order; a new item goes where that principle puts it, and every copy of the group (help, dispatch, docs) keeps the same order; a group whose order you cannot name drifts on the next edit (`layout/order`)
@@ -15,6 +15,8 @@
   - name: the thing, not the mechanism; plain words, defined at first use (`general/naming`)
   - cut: delete what the meaning survives without — words, parts, copies (`general/terse`)
   - reduce: make it smaller until one more removal loses meaning (`general/reduce`)
+  - abstract: SICP — few primitives, a means to combine them, a means to name the combination; a new thing is a combination of what is there before it is a new mechanism — an idea too: before inventing one, think where it already fits, and grow that — and a domain that grows a grammar becomes a language; yet pragmatic: only what makes today's work simpler (`general/abstraction`, `programming/primitives`, `programming/dsls`)
+  - learn: the system learns from its own runs — each failure names its cause, each review its lesson, and the lesson goes back into these guidelines, so the next agent starts from it (`general/metacircular`)
   - check: work ships with the check that would show it wrong (`general/check`)
   - test: a table, each case to its exact want; a scenario, its steps; recurse on what nests; no prose, no harness (`programming/tests`)
   - address: ideas are files, not chat; every reference opens — `path:/pattern/` (`general/addressability`)
