@@ -19,6 +19,7 @@
   - learn: the system learns from its own runs — each failure names its cause, each review its lesson, and the lesson goes back into these guidelines, so the next agent starts from it (`general/metacircular`)
   - check: work ships with the check that would show it wrong (`general/check`)
   - test: a table, each case to its exact want; a scenario, its steps; recurse on what nests; no prose, no harness (`programming/tests`)
+  - kept: whatever is saved is tidy at every level, so the whole reads clean — each part in one place, in a named order; add structure, not words
   - address: ideas are files, not chat; every reference opens — `path:/pattern/` (`general/addressability`)
 - large tasks: summarize after, open edited files in zed
 - commits and PRs: no Co-Authored-By trailer, no AI credit line
@@ -27,3 +28,9 @@
 # Dotfiles
 
 - read all tracked config files first (`git ls-files`)
+
+# sys
+
+- `~/src/sys`: the user's IDE-like programming environment, opened with `fr`
+- `c` prints the current thing, `r this` their selection, `r %render` what they see
+- `p plan.md words` puts words in a file's place (`~/src/sys/README.md`)
