@@ -38,5 +38,5 @@
 # sys
 
 - `~/src/sys`: the user's IDE-like programming environment, opened with `fr`
-- `c` prints the current thing, `r this` their selection, `r %render` what they see
+- `c` prints the current thing, `r this` their selection, `r %read` what they see
 - pipe text out and back: `r reach:3,9 | fmt | p reach:3,9` (`~/src/sys/README.md`)
