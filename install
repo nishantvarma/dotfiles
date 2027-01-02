@@ -4,7 +4,7 @@ set -euo pipefail
 
 C=$HOME/dotfiles
 D=$HOME/Data
-P=${PLAN9:-$HOME/src/plan9}
+P=$HOME/src/plan9/bin
 S=git@github.com:nishantvarma/sys.git
 
 # -- packages --
@@ -15,7 +15,6 @@ pkgs=(
     bison
     build-essential
     fd-find
-    feh
     fzy
     git
     golang-go
@@ -24,6 +23,7 @@ pkgs=(
     libx11-dev
     libxft-dev
     libxinerama-dev
+    maim
     moc
     mpv
     pipx
@@ -33,6 +33,7 @@ pkgs=(
     xclip
     xdotool
     xorg-dev
+    xss-lock
     zathura
     zathura-djvu
     zathura-pdf-poppler
@@ -50,54 +51,32 @@ command -v fdfind >/dev/null && ln -sf /usr/bin/fdfind "$HOME/.local/bin/fd"
 pipx ensurepath
 xargs -n1 pipx install < "$C/requirements.txt"
 
-# -- quark --
+# -- source --
 
-if [[ ! -d $HOME/src/quark ]]; then
-    mkdir -p "$HOME/src/quark"
-    tar xzf "$D/cs/tools/quark.tar" -C "$HOME/src/quark" --strip-components=1
-fi
-if [[ ! -x $HOME/src/quark/quark ]]; then
-    cd "$HOME/src/quark" && make
-fi
-[[ -x $HOME/src/quark/quark ]] &&
-    ln -sfr "$HOME/src/quark/quark" "$HOME/.local/bin/quark"
+# src NAME TAR BIN CMD... unpacks TAR to ~/src/NAME, runs CMD there unless BIN
+# is built, and links BIN
+src()
+{
+    local dir=$HOME/src/$1 tar=$D/cs/$2 bin=$3
+    shift 3
 
-# -- st --
+    if [[ ! -d $dir ]]; then
+        mkdir -p "$dir"
+        tar xf "$tar" -C "$dir" --strip-components=1
+    fi
+    [[ -x $dir/$bin ]] || (cd "$dir" && "$@")
+    ln -sfr "$dir/$bin" "$HOME/.local/bin/"
+}
 
-if [[ ! -d $HOME/src/st ]]; then
-    mkdir -p "$HOME/src/st"
-    tar xzf "$D/cs/tools/st.tar" -C "$HOME/src/st" --strip-components=1
-fi
-if [[ ! -x $HOME/src/st/st ]]; then
-    cd "$HOME/src/st" && make
-fi
-[[ -x $HOME/src/st/st ]] && ln -sfr "$HOME/src/st/st" "$HOME/.local/bin/st"
+src plan9 sys/plan9-bell-labs/plan9port.tar bin/9 ./INSTALL
+src quark tools/quark.tar quark make
+src st tools/st.tar st make
+src tmux tools/tmux.tar tmux sh -c 'sh autogen.sh && ./configure && make'
 
-# -- tmux --
-
-if [[ ! -d $HOME/src/tmux ]]; then
-    mkdir -p "$HOME/src/tmux"
-    tar xzf "$D/cs/tools/tmux.tar" -C "$HOME/src/tmux" --strip-components=1
-fi
-if [[ ! -x $HOME/src/tmux/tmux ]]; then
-    cd "$HOME/src/tmux" && sh autogen.sh && ./configure && make
-fi
-[[ -x $HOME/src/tmux/tmux ]] &&
-    ln -sfr "$HOME/src/tmux/tmux" "$HOME/.local/bin/tmux"
-
-# -- plan9port --
-
-if [[ ! -d $P ]]; then
-    mkdir -p "$P"
-    tar xf "$D/cs/sys/plan9-bell-labs/plan9port.tar" -C "$P" --strip-components=1
-fi
-if [[ ! -x $P/bin/9 ]]; then
-    cd "$P" && ./INSTALL
-fi
-[[ -x $P/bin/9 ]] && ln -sfr "$P/bin/9" "$HOME/.local/bin/9"
+# sys has its own ed and p
 for f in ed p; do
-    if [[ -f $P/bin/$f ]]; then
-        mv "$P/bin/$f" "$P/bin/$f.bkp"
+    if [[ -f $P/$f ]]; then
+        mv "$P/$f" "$P/$f.bkp"
     fi
 done
 
@@ -117,11 +96,13 @@ yn()
     [[ $ans != n && $ans != N ]]
 }
 
-yn "Symlink dotfiles?" && cd "$C" && git ls-files | while read -r f; do
+yn "Symlink dotfiles?" || exit 0
+
+cd "$C" && git ls-files | while read -r f; do
     mkdir -p "$(dirname "$HOME/$f")"
     if [[ -e $HOME/$f && ! -L $HOME/$f ]]; then
         printf "  overwrite %s? [y/N] " "$f"
-        read -rn1 ans
+        read -rn1 ans </dev/tty
         echo
         [[ $ans != y && $ans != Y ]] && continue
         rm "$HOME/$f"

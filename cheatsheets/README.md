@@ -43,7 +43,7 @@ socat TCP-LISTEN:10000,fork,reuseaddr TCP:google.com:443 # relay
 ```
 sudo dd if=<iso> | sudo pv | sudo dd of=/dev/sdb
 sudo mount -t vfat /dev/sda1 /media/hdd -o rw,uid=$(id -u),gid=$(id -g)
-synclient TapButton1=0
+xinput set-prop <touchpad> 'libinput Tapping Enabled' 0
 ```
 
 # Tabbed

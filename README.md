@@ -16,7 +16,7 @@ AI agents: read [AGENTS.md](AGENTS.md) first.
   * everything opens in a new `dwm` window possibly `st`
 * editor: `neatvi`
   * `vi` clone
-* window-manager: `dwm`, `bspwm` or `rio`
+* window-manager: [wm](../src/sys), `dwm` or `rio`
 * terminal: `st`
 * shell: `rc`
 * ide: `plan9port` + `suckless`
@@ -53,8 +53,7 @@ AI agents: read [AGENTS.md](AGENTS.md) first.
 * xorg-xhost
 * xpra
 * xsel
-* xserver-xorg-input-synaptics
-* xshkd
+* xinput
 * xss-lock
 * xtitle
 

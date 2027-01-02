@@ -44,10 +44,10 @@ acme -m /mnt/acme .acme
    from `tags`/`buffer` etc., to Shell, REPL etc.
 10. The Rc functions available in the environment are available in Acme, but
     arguments needs to be single-quoted to work correctly.
-12. Fonts can be changed using the `fontsrv` command.
-13. `sed` and `xclip` can be used to do vertical selection.
-14. Set `TERM=dumb` for `win` to work correctly.
-15. `B`/`E` can be used to interact with the editor. `E` can be set as
+11. Fonts can be changed using the `fontsrv` command.
+12. `sed` and `xclip` can be used to do vertical selection.
+13. Set `TERM=dumb` for `win` to work correctly.
+14. `B`/`E` can be used to interact with the editor. `E` can be set as
     `$EDITOR`.
 
 # Commands
@@ -70,16 +70,10 @@ highlight -I -s molokai $% | vimb - >[2]/dev/null
 # Files
 # =====
 
-dotfiles/.clang-format
 dotfiles/.rcrc
 dotfiles/cheatsheets/plan9.md
-scratch/scratch.c
-scratch/scratch.md
 scratch/scratch.py
 scratch/scratch.txt
-
-scratch/plan9/ls.c
-scratch/x11/button.c
 
 # Folders
 # =======
@@ -87,7 +81,6 @@ scratch/x11/button.c
 ./
 Data/
 dotfiles/
-notes/
 scratch/
 src/
 src/plan9/

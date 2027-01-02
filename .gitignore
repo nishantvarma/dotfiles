@@ -8,7 +8,6 @@
 
 # Files
 
-!.Xresources
 !.acme
 !.bash_profile
 !.bashrc
@@ -25,7 +24,7 @@
 
 # Folders
 
-!.vim
+!.vim/
 !.wallpapers/
 !bin/
 !cheatsheets/
@@ -39,11 +38,7 @@
 # Folders
 
 !.config/alacritty/
-!.config/bat/
-!.config/bspwm/
 !.config/mpv/
-!.config/qtile/
-!.config/sxhkd/
 !.config/yt-dlp/
 !.config/zathura/
 
@@ -52,12 +47,6 @@
 !.config/opencode/
 .config/opencode/*
 !.config/opencode/opencode.json
-
-# Config > Qutebrowser
-
-!.config/qutebrowser/
-.config/qutebrowser/*
-!.config/qutebrowser/config.py
 
 # Config > Zed
 

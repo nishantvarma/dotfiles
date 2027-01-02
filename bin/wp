@@ -1,4 +1,0 @@
-#!/usr/bin/env rc
-
-wp=`{ls $home/.wallpapers/* | dmenu -i -b -l 10 -p 'wp:'}
-feh --bg-scale $wp

@@ -145,11 +145,6 @@ exts()
     find . -type f | grep -oE '\.(\w+)$' | sort -u
 }
 
-inferno()
-{
-    "$HOME"/src/inferno/Linux/386/bin/emu -g 1600x784 wm/wm
-}
-
 info()
 {
     echo "${b}$*${r}"
@@ -173,11 +168,6 @@ mp4()
 pdf()
 {
     exiftool -all= -overwrite_original "$@"
-}
-
-plan9()
-{
-    qemu-system-i386 -cdrom plan9.iso
 }
 
 rio()

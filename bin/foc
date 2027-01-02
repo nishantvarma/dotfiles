@@ -1,6 +1,0 @@
-#!/usr/bin/env rc
-
-fs=`{bspc query -N -n focused.fullscreen}
-dest=`{bspc query -N -n $1}
-if(! ~ $#fs 0) bspc node $dest -t fullscreen
-bspc node -f $1
